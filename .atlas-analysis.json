@@ -1,0 +1,120 @@
+{
+  "projectType": "frontend",
+  "projectName": "Learn Git Branching",
+  "projectDescription": "An interactive git visualization tool and educational game for learning git through visual demonstrations and challenges.",
+  "theme": "palm",
+  "primaryColor": "#F39C12",
+  "lightColor": "#F9E79F",
+  "darkColor": "#D68910",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/commits",
+              "concepts/branching",
+              "concepts/merging",
+              "concepts/rebasing",
+              "concepts/remote-repositories"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/sandbox-mode",
+              "features/levels",
+              "features/level-builder",
+              "features/sharing-permalinks",
+              "features/git-golf"
+            ]
+          },
+          {
+            "group": "Learning Path",
+            "pages": [
+              "learning/introduction-sequence",
+              "learning/rampup-sequence",
+              "learning/mixed-sequence",
+              "learning/advanced-sequence",
+              "learning/remote-sequence"
+            ]
+          },
+          {
+            "group": "Commands Reference",
+            "pages": [
+              "commands/overview",
+              "commands/git-commands",
+              "commands/mercurial-commands",
+              "commands/special-commands"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Development",
+        "groups": [
+          {
+            "group": "Contributing",
+            "pages": [
+              "development/setup",
+              "development/building",
+              "development/architecture",
+              "development/contributing"
+            ]
+          },
+          {
+            "group": "Technical Reference",
+            "pages": [
+              "technical/git-engine",
+              "technical/visualization-system",
+              "technical/command-processing",
+              "technical/level-system"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Interactive git visualization with real-time commit tree updates",
+    "Structured tutorial levels and challenges for learning git concepts",
+    "Sandbox mode for experimenting with git commands",
+    "Level builder for creating custom challenges",
+    "Git golf scoring system to optimize command usage",
+    "Support for both git and Mercurial commands",
+    "Multi-language internationalization support",
+    "Remote repository simulation with origin tracking",
+    "Shareable permalinks for demonstrations"
+  ],
+  "publicApiSurface": [
+    "git commit",
+    "git branch",
+    "git checkout",
+    "git merge",
+    "git rebase",
+    "git cherry-pick",
+    "git reset",
+    "git revert",
+    "git clone",
+    "git fetch",
+    "git pull",
+    "git push",
+    "levels",
+    "reset",
+    "undo",
+    "build level",
+    "import level",
+    "show solution",
+    "objective",
+    "hint"
+  ]
+}
