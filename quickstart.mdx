@@ -1,80 +1,331 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quickstart Guide
+description: Get started with Learn Git Branching in minutes
 ---
 
-## Get started in three steps
+# Quickstart Guide
 
-Get your documentation site running locally and make your first customization.
+Get up and running with Learn Git Branching in just a few minutes. This guide will walk you through accessing the application, trying your first commands, and understanding the interface.
 
-### Step 1: Set up your local environment
+## Accessing the Application
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
+Learn Git Branching is a 100% client-side JavaScript application with no backend required.
+
+<Steps>
+  <Step title="Open the Application">
+    Visit [https://learngitbranching.js.org/](https://learngitbranching.js.org/) in your web browser.
     
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
+    The application launches directly in **sandbox mode** with a basic git repository already created.
+  </Step>
+  
+  <Step title="Understand the Interface">
+    You'll see two main areas:
+    - **Command Line** (bottom): Where you type git commands
+    - **Visualization** (center): Visual representation of your git repository showing commits, branches, and HEAD
     
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    The initial repository starts with:
+    - A root commit `C0`
+    - One additional commit `C1`
+    - A `main` branch pointing to `C1`
+    - `HEAD` pointing to `main` (indicated by an asterisk `*`)
+  </Step>
+</Steps>
 
-### Step 2: Deploy your changes
+## Your First Git Commands
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+Let's try some basic git commands to see how the visualization updates in real-time.
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+### Making a Commit
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 3: Go live
-
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
-
-## Next steps
-
-Now that you have your docs running, explore these key features:
-
-<CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
-</CardGroup>
+<CodeGroup>
+```bash Make your first commit
+git commit
+```
+</CodeGroup>
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+A commit in a git repository records a snapshot of all tracked files in your directory. In Learn Git Branching, you'll see a new commit node (like `C2`) appear in the tree, and the `main` branch will move forward to point to it.
 </Note>
+
+After running `git commit`, observe:
+- A new commit node appears (e.g., `C2`)
+- The `main` branch moves to point to the new commit
+- The new commit's parent is the previous commit (`C1`)
+
+### Creating a Branch
+
+Branches in git are lightweight pointers to specific commits. Let's create one:
+
+<CodeGroup>
+```bash Create a new branch
+git branch bugFix
+```
+</CodeGroup>
+
+You'll see:
+- A new branch label `bugFix` appears
+- Both `main` and `bugFix` point to the same commit
+- The asterisk `*` is still on `main` (your current branch)
+
+### Switching Branches
+
+To work on a different branch, use `git checkout`:
+
+<CodeGroup>
+```bash Switch to bugFix branch
+git checkout bugFix
+```
+
+```bash Alternative: Create and switch in one command
+git checkout -b bugFix
+```
+
+```bash Modern syntax (Git 2.23+)
+git switch bugFix
+```
+</CodeGroup>
+
+After switching:
+- The asterisk `*` moves to `bugFix`
+- `HEAD` now points to `bugFix`
+- Future commits will move the `bugFix` branch forward
+
+<Tip>
+The shortcut `git checkout -b <branch-name>` creates a new branch AND switches to it in one command!
+</Tip>
+
+### Combining Work with Merge
+
+Let's see how to combine work from different branches:
+
+<CodeGroup>
+```bash Example merge workflow
+# Create and switch to bugFix
+git checkout -b bugFix
+
+# Make a commit on bugFix
+git commit
+
+# Switch back to main
+git checkout main
+
+# Make a commit on main
+git commit
+
+# Merge bugFix into main
+git merge bugFix
+```
+</CodeGroup>
+
+<Note>
+Merging creates a special commit with two parents, combining the work from both branches. You'll see a commit with two arrows pointing to its parent commits in the visualization.
+</Note>
+
+### Combining Work with Rebase
+
+Rebase is an alternative to merge that creates a linear history:
+
+<CodeGroup>
+```bash Example rebase workflow
+# Create and switch to bugFix
+git checkout -b bugFix
+
+# Make a commit on bugFix
+git commit
+
+# Switch back to main
+git checkout main
+
+# Make a commit on main  
+git commit
+
+# Switch to bugFix and rebase onto main
+git checkout bugFix
+git rebase main
+```
+</CodeGroup>
+
+<Note>
+Rebasing takes a set of commits, "copies" them, and places them on top of another branch. This creates a cleaner, linear commit history.
+</Note>
+
+## Sandbox Mode Features
+
+By default, Learn Git Branching launches in sandbox mode. Here are essential commands:
+
+<CardGroup cols={2}>
+  <Card title="undo" icon="rotate-left">
+    Undo the effects of your last command
+    ```bash
+    undo
+    ```
+  </Card>
+  
+  <Card title="reset" icon="trash-can">
+    Start over with a clean slate
+    ```bash
+    reset
+    ```
+  </Card>
+  
+  <Card title="clear" icon="broom">
+    Clear the command history from view
+    ```bash
+    clear
+    ```
+  </Card>
+  
+  <Card title="levels" icon="list">
+    Show available learning levels
+    ```bash
+    levels
+    ```
+  </Card>
+</CardGroup>
+
+## Working with Remote Repositories
+
+Simulate remote repository workflows with the `git clone` command:
+
+<CodeGroup>
+```bash Create a remote repository
+git clone
+```
+</CodeGroup>
+
+This creates an `origin` remote with remote tracking branches (prefixed with `o/`).
+
+<Steps>
+  <Step title="Clone creates a remote">
+    After running `git clone`, you'll see remote branches like `o/main` in the visualization.
+  </Step>
+  
+  <Step title="Practice remote commands">
+    Try commands like:
+    - `git fetch` - Download commits from remote
+    - `git pull` - Fetch and merge in one command
+    - `git push` - Upload your commits to remote
+  </Step>
+  
+  <Step title="Simulate teamwork">
+    Use `git fakeTeamwork` to simulate commits made by teammates on the remote repository.
+  </Step>
+</Steps>
+
+## Starting Your First Level
+
+Once you're comfortable with the sandbox, try structured learning:
+
+<Steps>
+  <Step title="View available levels">
+    Type `levels` to see all available lessons and your progress.
+  </Step>
+  
+  <Step title="Start a level">
+    Begin with the introduction sequence:
+    ```bash
+    level intro1
+    ```
+  </Step>
+  
+  <Step title="Complete the goal">
+    Each level has a specific goal shown in the interface. Match the goal tree structure to complete the level.
+  </Step>
+  
+  <Step title="Track your score">
+    Levels track the number of commands you use. Try to match the optimal solution ("git golf")!
+  </Step>
+</Steps>
+
+## Essential Tips
+
+<AccordionGroup>
+  <Accordion title="Branches are just pointers">
+    Remember: branches in git are incredibly lightweight. They're simply pointers to a specific commit. This is why the git philosophy encourages "branch early, and branch often."
+  </Accordion>
+  
+  <Accordion title="HEAD shows where you are">
+    The `HEAD` pointer (usually shown with an asterisk `*`) indicates which branch you're currently on. Commits you make will move this branch forward.
+  </Accordion>
+  
+  <Accordion title="Don't fear experimentation">
+    You can always use `undo` to reverse a command or `reset` to start completely fresh. Experimentation is encouraged!
+  </Accordion>
+  
+  <Accordion title="Remote branches are read-only">
+    Remote tracking branches (like `o/main`) are local representations of the remote state. They only update when you run `git fetch` or `git pull`.
+  </Accordion>
+</AccordionGroup>
+
+## Common Command Patterns
+
+Here are some useful command patterns you'll use frequently:
+
+### Creating and Switching Branches
+
+<CodeGroup>
+```bash Long form
+git branch newFeature
+git checkout newFeature
+```
+
+```bash Shortcut
+git checkout -b newFeature
+```
+
+```bash Modern syntax
+git switch -c newFeature
+```
+</CodeGroup>
+
+### Basic Workflow
+
+<CodeGroup>
+```bash Feature branch workflow
+# Create feature branch
+git checkout -b feature
+
+# Make changes
+git commit
+git commit
+
+# Switch to main and merge
+git checkout main
+git merge feature
+```
+</CodeGroup>
+
+### Remote Workflow
+
+<CodeGroup>
+```bash Working with remotes
+# Get latest from remote
+git fetch
+
+# Or fetch and merge together
+git pull
+
+# Push your changes
+git push
+```
+</CodeGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Start Learning Levels" icon="graduation-cap" href="/features/levels">
+    Progress through structured tutorials from intro to advanced topics
+  </Card>
+  
+  <Card title="Explore Sandbox Mode" icon="flask" href="/features/sandbox-mode">
+    Learn about all sandbox commands and features
+  </Card>
+  
+  <Card title="Remote Operations" icon="cloud" href="/concepts/remote-repositories">
+    Master working with remote repositories
+  </Card>
+  
+  <Card title="Open the App" icon="rocket" href="https://learngitbranching.js.org/">
+    Start practicing now!
+  </Card>
+</CardGroup>

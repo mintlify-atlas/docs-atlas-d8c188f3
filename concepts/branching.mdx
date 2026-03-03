@@ -1,0 +1,428 @@
+---
+title: "Branching"
+description: "Learn how Git branches work and how to use them effectively"
+---
+
+## What is a Branch?
+
+Branches in Git are incredibly lightweight - they are simply **pointers to a specific commit**, nothing more. This simplicity is why many Git enthusiasts follow the mantra:
+
+```
+branch early, and branch often
+```
+
+<Note>
+Because there's no storage or memory overhead with making many branches, it's easier to logically divide your work than to have big, unwieldy branches.
+</Note>
+
+## How Branches Work
+
+A branch essentially says: **"I want to include the work of this commit and all its parent commits."**
+
+### Branch as a Pointer
+
+When you create a branch, you're creating a reference that points to a commit:
+
+```
+newImage (branch) ---> C1 (commit)
+```
+
+The branch itself contains no data - it's just a movable pointer.
+
+## Branches in the Visualization
+
+### Visual Representation
+
+Branches appear as labels attached to commits:
+
+- The branch name (e.g., `main`, `bugFix`)
+- An asterisk (*) marks the currently checked-out branch
+- Branch colors help identify which commits belong to which branches
+
+### The Default Branch
+
+Every repository starts with a `main` branch (or `master` in older Git versions) that points to the initial commit.
+
+## Creating Branches
+
+<Steps>
+
+<Step title="Create a new branch">
+Use `git branch` followed by the branch name:
+
+```bash
+git branch bugFix
+```
+
+This creates a new branch pointing to the current commit.
+</Step>
+
+<Step title="Switch to the branch">
+Use `git checkout` to move to the new branch:
+
+```bash
+git checkout bugFix
+```
+
+Now the asterisk (*) appears on `bugFix`.
+</Step>
+
+<Step title="Shortcut: Create and switch">
+Combine both steps with `-b` flag:
+
+```bash
+git checkout -b bugFix
+```
+</Step>
+
+</Steps>
+
+<Info>
+Git 2.23 introduced `git switch` as a clearer alternative to `git checkout` for branch operations. Both commands work in Learn Git Branching.
+</Info>
+
+## Branch Behavior
+
+### Branches Move with Commits
+
+When you commit on a branch, that branch pointer moves forward:
+
+**Before commit:**
+```
+main*
+  |
+  C1
+```
+
+**After `git commit`:**
+```
+main*
+  |
+  C2
+  |
+  C1
+```
+
+The `main` branch now points to `C2`.
+
+### Non-Active Branches Stay Put
+
+Branches you're not on don't move:
+
+**Starting state:**
+```
+main*        newImage
+  |            |
+  C1 -------- C1
+```
+
+**After `git commit` on main:**
+```
+main*
+  |
+  C2          newImage
+  |            |
+  C1 -------- C1
+```
+
+Only `main` moved; `newImage` stayed at `C1`.
+
+## The Branching in Git Level
+
+The introductory level teaches branching fundamentals:
+
+### Level Goal
+
+<Steps>
+
+<Step title="Create bugFix branch">
+```bash
+git branch bugFix
+```
+</Step>
+
+<Step title="Switch to bugFix">
+```bash
+git checkout bugFix
+```
+</Step>
+
+</Steps>
+
+**Or use the shortcut:**
+
+```bash
+git checkout -b bugFix
+```
+
+### Expected Result
+
+```
+main        bugFix*
+  |            |
+  C1 -------- C1
+  |
+  C0
+```
+
+Both branches point to `C1`, but `bugFix` is now active.
+
+## Branch Divergence
+
+Branches enable parallel development:
+
+<Steps>
+
+<Step title="Create and switch to bugFix">
+```bash
+git checkout -b bugFix
+```
+</Step>
+
+<Step title="Commit on bugFix">
+```bash
+git commit
+```
+Creates `C2` on the `bugFix` branch.
+</Step>
+
+<Step title="Switch back to main">
+```bash
+git checkout main
+```
+</Step>
+
+<Step title="Commit on main">
+```bash
+git commit
+```
+Creates `C3` on the `main` branch.
+</Step>
+
+</Steps>
+
+### Result: Divergent History
+
+```
+       C3 (main*)
+      /
+C0-C1
+      \
+       C2 (bugFix)
+```
+
+Two separate lines of development from a common ancestor.
+
+## Branch Properties
+
+### Lightweight Nature
+
+<CardGroup cols={2}>
+
+<Card title="No Storage Cost" icon="server">
+Branches don't duplicate files or commits - they're just pointers.
+</Card>
+
+<Card title="Instant Creation" icon="bolt">
+Creating a branch happens immediately, regardless of repository size.
+</Card>
+
+<Card title="Fast Switching" icon="arrow-right-arrow-left">
+Switching branches is instantaneous because Git only updates pointers.
+</Card>
+
+<Card title="Unlimited Branches" icon="infinity">
+Create as many branches as needed without performance impact.
+</Card>
+
+</CardGroup>
+
+### Branch Colors
+
+Learn Git Branching uses color coordination to help with learning:
+
+- Each branch has a unique color
+- Commits are colored based on which branches contain them
+- When branches merge, commit colors blend together
+
+<Info>
+Color mixing shows branch relationships: if `main` is blue and `bugFix` is orange, a commit containing both appears purple.
+</Info>
+
+## Common Branching Patterns
+
+### Feature Branches
+
+Create a branch for each new feature:
+
+```bash
+git checkout -b new-feature
+# Make changes and commit
+git commit
+git commit
+```
+
+Keeps the main branch stable while developing.
+
+### Bug Fix Branches
+
+Isolate bug fixes:
+
+```bash
+git checkout -b bugfix-123
+# Fix the bug
+git commit
+```
+
+Easy to test and merge when complete.
+
+### Experimental Branches
+
+Try ideas without risk:
+
+```bash
+git checkout -b experiment
+# Try something new
+git commit
+```
+
+Delete if it doesn't work out, or merge if it succeeds.
+
+## Branch Implementation Details
+
+From the source code, branches have these properties:
+
+<CodeGroup>
+
+```javascript Branch Structure
+{
+  id: "main",                    // Branch name
+  target: "C3",                   // Commit it points to
+  remoteTrackingBranchID: "o/main" // For remote tracking (if any)
+}
+```
+
+```javascript Creating a Branch
+// From branching.js level
+// Solution creates and checks out bugFix
+solutionCommand: "git branch bugFix;git checkout bugFix"
+
+// Starting state
+startTree: {
+  branches: {
+    main: { target: "C1" }
+  }
+}
+
+// Goal state
+goalTree: {
+  branches: {
+    main: { target: "C1" },
+    bugFix: { target: "C1" }  // New branch
+  },
+  HEAD: { target: "bugFix" }  // Checked out
+}
+```
+
+</CodeGroup>
+
+## HEAD and Branches
+
+The special `HEAD` reference points to the current branch:
+
+```
+HEAD --> main --> C3
+```
+
+When you commit, the branch HEAD points to moves forward.
+
+### Detached HEAD
+
+HEAD can also point directly to a commit:
+
+```
+HEAD --> C2
+```
+
+This is "detached HEAD" mode - commits made here won't be on any branch.
+
+## Best Practices
+
+<CardGroup cols={2}>
+
+<Card title="Descriptive Names" icon="tag">
+Use clear names like `feature-login` or `bugfix-crash` rather than `branch1`.
+</Card>
+
+<Card title="Branch Often" icon="code-branch">
+Create branches for each feature or fix to keep work organized.
+</Card>
+
+<Card title="Keep Branches Focused" icon="bullseye">
+Each branch should have a single, clear purpose.
+</Card>
+
+<Card title="Delete When Done" icon="trash">
+Remove merged branches to keep the repository clean.
+</Card>
+
+</CardGroup>
+
+## Common Commands
+
+### List Branches
+
+```bash
+git branch
+```
+
+Shows all branches, with * marking the current one.
+
+### Delete a Branch
+
+```bash
+git branch -d branchName
+```
+
+Removes the branch pointer (commits remain if referenced elsewhere).
+
+### Rename a Branch
+
+```bash
+git branch -m oldName newName
+```
+
+## Advanced Branching
+
+### Remote Tracking Branches
+
+Branches can track remote counterparts:
+
+```
+main --> C3
+o/main --> C3  // Remote tracking branch
+```
+
+More on this in [Remote Repositories](/concepts/remote-repositories).
+
+### Branch with Specific Commits
+
+```bash
+git branch newBranch C2
+```
+
+Creates a branch pointing to commit `C2`.
+
+## Related Concepts
+
+- [Commits](/concepts/commits) - What branches point to
+- [Merging](/concepts/merging) - Combining branches
+- [Rebasing](/concepts/rebasing) - Moving branches to new bases
+
+## Next Steps
+
+Now that you understand branching:
+
+1. Learn how to combine branches using merge
+2. Explore rebasing for linear history
+3. Practice with multiple branches to manage complex workflows

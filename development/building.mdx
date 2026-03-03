@@ -1,0 +1,253 @@
+---
+title: Building the Project
+description: Build commands and workflows for developing Learn Git Branching
+---
+
+Learn Git Branching uses Gulp as its build system. Understand the different build commands and when to use them.
+
+## Build Commands
+
+### Fast Build
+
+For rapid development iteration without tests or linting:
+
+```bash
+yarn gulp fastBuild
+```
+
+This command:
+- Bundles JavaScript with Browserify
+- Processes JSX with Babel
+- Concatenates CSS files
+- Generates `index.html` from template
+- **Skips** tests and linting for faster builds
+
+Use this during active development when you want quick feedback on your changes.
+
+### Production Build
+
+For a complete build with all quality checks:
+
+```bash
+yarn gulp build
+```
+
+This command:
+- Runs all `fastBuild` steps
+- Executes the full test suite
+- Runs JSHint linting
+- Minifies JavaScript with Terser
+- Minifies CSS
+- Hashes filenames for cache busting
+- Minifies HTML output
+
+Use this before committing changes or creating pull requests.
+
+### Watch Mode
+
+Automatically rebuild when files change:
+
+```bash
+yarn gulp watching
+```
+
+This starts a file watcher that rebuilds the project whenever you save changes to source files.
+
+## Development Server
+
+Start the Vite development server with hot module replacement:
+
+```bash
+yarn dev
+```
+
+The dev server provides:
+- Fast startup time
+- Hot module replacement (HMR)
+- Instant updates without full page reload
+- Better error messages in the browser
+
+<Note>
+  The Vite dev server is recommended for rapid development. For testing the full build output, use `yarn gulp fastBuild` and open `index.html` directly.
+</Note>
+
+## Testing
+
+### Run All Tests
+
+Execute the complete Jasmine test suite:
+
+```bash
+yarn test
+```
+
+or directly with Gulp:
+
+```bash
+gulp test
+```
+
+### Test Coverage
+
+Run tests with NYC coverage reporting:
+
+```bash
+yarn test:coverage
+```
+
+This generates a coverage report showing which lines of code are tested.
+
+### Run Specific Tests
+
+Execute a single test file:
+
+```bash
+npx gulp-jasmine __tests__/git.spec.js
+```
+
+Replace `git.spec.js` with any test file in the `__tests__/` directory.
+
+## Linting
+
+### JavaScript Linting
+
+Run JSHint on all source files:
+
+```bash
+gulp jshint
+```
+
+### String Validation
+
+Validate internationalization strings:
+
+```bash
+gulp lintStrings
+```
+
+This ensures all translations are properly formatted and consistent across locales.
+
+## Viewing Your Changes
+
+<Steps>
+  <Step title="Build the project">
+    Run a build command:
+
+    <CodeGroup>
+    ```bash Fast Build
+    yarn gulp fastBuild
+    ```
+
+    ```bash Production Build
+    yarn gulp build
+    ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Open in browser">
+    Open the generated `index.html` file directly in your browser:
+
+    ```bash
+    # macOS
+    open index.html
+
+    # Linux
+    xdg-open index.html
+
+    # Windows
+    start index.html
+    ```
+
+    Or simply drag the file into your browser window.
+  </Step>
+
+  <Step title="Test your changes">
+    Interact with the application to verify your changes work as expected. Use the browser's developer tools for debugging.
+  </Step>
+</Steps>
+
+## Build Output
+
+After building, you'll find:
+
+- **`index.html`**: Generated HTML file in the root directory
+- **`build/`**: Directory containing bundled JavaScript and CSS
+  - JavaScript bundles (hashed filenames in production)
+  - CSS stylesheets (concatenated and minified)
+
+## Common Workflows
+
+### Making a Quick Change
+
+```bash
+# Edit source files
+vim src/js/git/index.js
+
+# Fast build to see changes
+yarn gulp fastBuild
+
+# Open in browser
+open index.html
+```
+
+### Preparing a Pull Request
+
+```bash
+# Make your changes
+vim src/js/commands/index.js
+
+# Run full build with tests
+yarn gulp build
+
+# If tests pass, commit your changes
+git add .
+git commit -m "Add new feature"
+```
+
+### Debugging Build Issues
+
+<AccordionGroup>
+  <Accordion title="Build fails with module errors">
+    Try removing and reinstalling dependencies:
+
+    ```bash
+    rm -rf node_modules
+    yarn install
+    ```
+  </Accordion>
+
+  <Accordion title="Tests are failing">
+    Run tests in isolation to identify the problem:
+
+    ```bash
+    npx gulp-jasmine __tests__/git.spec.js
+    ```
+
+    Check the test output for specific failures.
+  </Accordion>
+
+  <Accordion title="Linting errors">
+    Review JSHint output and fix code style issues:
+
+    ```bash
+    gulp jshint
+    ```
+
+    Common issues include missing semicolons, unused variables, and incorrect indentation.
+  </Accordion>
+</AccordionGroup>
+
+## Build Process Details
+
+The build system performs these steps:
+
+1. **JavaScript bundling**: Browserify bundles all modules starting from entry points
+2. **JSX transformation**: Babel transforms React JSX syntax to JavaScript
+3. **CSS processing**: Concatenates all CSS files from `src/style/`
+4. **Template processing**: Injects bundled assets into `template.index.html`
+5. **Minification** (production only): Terser minifies JavaScript, clean-css minifies CSS
+6. **Hashing** (production only): Adds content hashes to filenames for cache busting
+7. **Testing**: Runs Jasmine test suite
+8. **Linting**: Validates code with JSHint
+
+All of this happens automatically when you run `yarn gulp build`.

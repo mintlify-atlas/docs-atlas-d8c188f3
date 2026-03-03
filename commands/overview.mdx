@@ -1,0 +1,146 @@
+---
+title: "Commands Overview"
+description: "Understanding the command system in Learn Git Branching"
+---
+
+## Command System
+
+Learn Git Branching provides an interactive command-line interface that simulates Git operations in a visual environment. The application supports multiple command types to help you learn and practice Git concepts.
+
+## Command Categories
+
+The command system is organized into several categories:
+
+<CardGroup cols={2}>
+  <Card title="Git Commands" icon="git-alt" href="/commands/git-commands">
+    Standard Git commands for version control operations
+  </Card>
+  <Card title="Mercurial Commands" icon="code-branch" href="/commands/mercurial-commands">
+    Mercurial (hg) command support with Git translation
+  </Card>
+  <Card title="Special Commands" icon="wand-magic-sparkles" href="/commands/special-commands">
+    Learning-specific commands for levels and navigation
+  </Card>
+</CardGroup>
+
+## Command Processing
+
+Commands go through a multi-stage processing pipeline:
+
+### 1. Shortcut Expansion
+
+Shortcuts are expanded first to their full command equivalents:
+
+- `gc` → `git commit`
+- `go` → `git checkout`
+- `gb` → `git branch`
+- `gr` → `git rebase`
+- `gst`, `gs` → `git status`
+
+### 2. Instant Commands
+
+Some commands execute immediately without parsing:
+
+- `git help` - Display help information
+- `show commands` - List all available commands
+- `show solution` - Display the level solution
+- `flip` - Flip the tree visualization
+
+### 3. Regular Parsing
+
+Commands are parsed using regex patterns to:
+
+- Identify the command type (git, hg, sandbox, level)
+- Extract options and flags (e.g., `--amend`, `-b`)
+- Parse arguments and validate syntax
+
+### 4. Command Execution
+
+After parsing, commands are executed through:
+
+- Direct execution for Git/Mercurial operations
+- Delegation for commands that translate to other commands
+- Animation queue for visual updates
+
+## Command Format
+
+All commands follow standard Unix command-line conventions:
+
+```bash
+<command> [options] [arguments]
+```
+
+### Options
+
+Options modify command behavior:
+
+```bash
+git commit --amend          # Long option
+git branch -d feature       # Short option
+git checkout -b new-branch  # Option with argument
+```
+
+### Arguments
+
+Arguments specify what to operate on:
+
+```bash
+git checkout main           # Branch name argument
+git merge feature           # Branch to merge
+git cherry-pick C1 C2 C3    # Multiple commit arguments
+```
+
+## Golf Scoring
+
+Some commands are excluded from "Golf Mode" scoring:
+
+- `git status` - Informational only
+- `git log` - Viewing history
+- `git show` - Inspecting commits
+- `git add` - Staging simulation
+- `git rev-list` - Internal use
+
+These commands marked with `dontCountForGolf: true` don't count toward your move count in levels.
+
+## Error Handling
+
+The command system provides helpful error messages:
+
+- **GitError** - Git-specific errors (e.g., branch doesn't exist)
+- **CommandProcessError** - Parsing or syntax errors
+- **CommandResult** - Informational messages
+- **Warning** - Non-fatal warnings
+
+## Command Reference Syntax
+
+In this documentation:
+
+- `<required>` - Required argument
+- `[optional]` - Optional argument
+- `|` - Alternative options
+- `...` - Can be repeated
+
+## Getting Help
+
+Use these commands to learn more:
+
+```bash
+git help               # Show Git command help
+help                   # General help
+show commands          # List all commands with options
+show solution          # See level solution
+```
+
+## Next Steps
+
+<CardGroup cols={3}>
+  <Card title="Git Commands" icon="git-alt" href="/commands/git-commands">
+    Learn all supported Git commands
+  </Card>
+  <Card title="Mercurial Commands" icon="code-branch" href="/commands/mercurial-commands">
+    Use Mercurial instead of Git
+  </Card>
+  <Card title="Special Commands" icon="terminal" href="/commands/special-commands">
+    Navigate levels and control the app
+  </Card>
+</CardGroup>

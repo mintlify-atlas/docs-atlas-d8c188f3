@@ -1,0 +1,85 @@
+---
+title: Development Setup
+description: Set up your local development environment for Learn Git Branching
+---
+
+Get your local development environment ready to contribute to Learn Git Branching.
+
+## Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+- **Node.js** (v14 or higher)
+- **Yarn** package manager
+- **Git** version control
+
+## Clone the Repository
+
+<Steps>
+  <Step title="Fork and clone">
+    Fork the repository on GitHub, then clone your fork:
+
+    ```bash
+    git clone https://github.com/YOUR_USERNAME/learnGitBranching.git
+    cd learnGitBranching
+    ```
+  </Step>
+
+  <Step title="Install dependencies">
+    Install all project dependencies using Yarn:
+
+    ```bash
+    yarn install
+    ```
+
+    This will:
+    - Install all npm packages defined in `package.json`
+    - Set up the development environment
+    - Run the initial build automatically (via the `prepare` script)
+  </Step>
+
+  <Step title="Verify installation">
+    After installation completes, you should see a generated `index.html` in the root directory and build artifacts in the `./build` directory.
+  </Step>
+</Steps>
+
+## Development Tools
+
+Learn Git Branching uses several key development tools:
+
+### Build System
+
+- **Gulp**: Task automation and build orchestration
+- **Browserify**: Module bundling for JavaScript
+- **Babel**: JSX and modern JavaScript transpilation
+
+### Testing
+
+- **Jasmine**: Test framework for unit and integration tests
+- **NYC**: Code coverage reporting
+- **JSHint**: JavaScript linting
+
+### Development Server
+
+- **Vite**: Fast development server with hot module replacement
+
+## Online Development
+
+If you prefer not to set up a local environment, you can develop in pre-configured online workspaces:
+
+<CardGroup cols={2}>
+  <Card title="Gitpod" icon="cloud" href="https://gitpod.io/#https://github.com/pcottle/learnGitBranching">
+    Launch a fully configured development environment in your browser
+  </Card>
+  <Card title="Codeanywhere" icon="cloud" href="https://app.codeanywhere.com/#https://github.com/pcottle/learnGitBranching">
+    Develop with a cloud-based IDE
+  </Card>
+</CardGroup>
+
+## Next Steps
+
+Once your environment is set up, you're ready to start building:
+
+- Learn about [build commands](/development/building) to compile and test the application
+- Understand the [architecture](/development/architecture) to navigate the codebase
+- Review [contributing guidelines](/development/contributing) before submitting changes

@@ -1,0 +1,153 @@
+---
+title: Introduction Sequence
+description: A nicely paced introduction to the majority of git commands
+---
+
+The **Introduction Sequence** is your starting point for learning Git. This sequence covers the fundamental Git commands and concepts that form the foundation for all other Git operations.
+
+## Overview
+
+This sequence provides a gentle, well-paced introduction to Git's core functionality. By the end, you'll understand how to make commits, create and manage branches, and combine work using merging and rebasing.
+
+## Levels in This Sequence
+
+The Introduction Sequence consists of four progressive levels:
+
+### 1. Introduction to Git Commits
+
+**What you'll learn:** The fundamental unit of Git - the commit.
+
+**Key concepts:**
+- A commit records a snapshot of all tracked files in your directory
+- Git compresses commits as deltas (changes) rather than copying entire directories
+- Commits maintain a history of when changes were made
+- Each commit has parent commits, creating a commit tree
+
+**Goal:** Create two commits to see how the commit tree grows.
+
+**Commands introduced:**
+```bash
+git commit
+```
+
+<Tip>
+Commits are lightweight and switching between them is fast. Think of them as snapshots of your project at a point in time.
+</Tip>
+
+---
+
+### 2. Branching in Git
+
+**What you'll learn:** How to create and switch between branches.
+
+**Key concepts:**
+- Branches are lightweight pointers to specific commits
+- Creating branches has no storage overhead
+- The mantra: "branch early, and branch often"
+- Branches help you divide work logically
+- HEAD indicates which branch you're currently on (shown with an asterisk)
+
+**Goal:** Create a new branch called `bugFix` and switch to it.
+
+**Commands introduced:**
+```bash
+git branch <branch-name>    # Create a new branch
+git checkout <branch-name>  # Switch to a branch
+git checkout -b <name>      # Create and switch in one command
+```
+
+<Note>
+Git 2.23 introduced `git switch` as an alternative to `git checkout`, but this tutorial uses `checkout` as it's more widely used.
+</Note>
+
+---
+
+### 3. Merging in Git
+
+**What you'll learn:** How to combine work from different branches using merge.
+
+**Key concepts:**
+- `git merge` combines work from two branches
+- A merge creates a special commit with two parent commits
+- After merging, the target branch contains all work from both branches
+- Merge commits help preserve the full history of parallel development
+
+**Goal:** Create two branches with different commits, then merge them back together.
+
+**Commands introduced:**
+```bash
+git merge <branch-name>
+```
+
+**Example scenario:**
+```bash
+git checkout -b bugFix
+git commit
+git checkout main
+git commit
+git merge bugFix  # Merge bugFix into main
+```
+
+<Tip>
+After merging, you may want to merge the other way too (fast-forward) to ensure both branches point to the same commit.
+</Tip>
+
+---
+
+### 4. Rebase Introduction
+
+**What you'll learn:** How to create a linear commit history using rebase.
+
+**Key concepts:**
+- `git rebase` takes commits and "copies" them to a new location
+- Rebasing creates a cleaner, more linear commit history
+- The original commits still exist (shown faded), while new copies are created
+- Rebase makes it look like features were developed sequentially, even when they were parallel
+
+**Goal:** Use rebase to move your feature branch onto main, creating a linear history.
+
+**Commands introduced:**
+```bash
+git rebase <branch-name>
+```
+
+**Example scenario:**
+```bash
+git checkout -b bugFix
+git commit
+git checkout main
+git commit
+git checkout bugFix
+git rebase main  # Move bugFix commits on top of main
+```
+
+<Warning>
+Rebase creates new commit copies. The original commits (like C3) still exist but are no longer on the main line of development.
+</Warning>
+
+---
+
+## Merge vs Rebase
+
+Both merge and rebase combine work from different branches, but they do it differently:
+
+| Aspect | Merge | Rebase |
+|--------|-------|--------|
+| History | Preserves exact history with merge commits | Creates linear history |
+| Commits | Creates new merge commit | Copies commits to new location |
+| Use case | When you want to preserve full history | When you want clean, linear history |
+| Collaboration | Safer for shared branches | Best for local branches |
+
+---
+
+## What's Next?
+
+After completing the Introduction Sequence, you'll be ready for:
+
+- **Ramping Up**: Learn about relative refs, detached HEAD, cherry-pick, and interactive rebase
+- **Moving Work Around**: Master techniques for precisely moving commits
+- **Remote Repositories**: Start collaborating with others using git remotes
+
+<Card title="Start Learning" icon="rocket" href="https://learngitbranching.js.org">
+  Begin the Introduction Sequence in the interactive tutorial
+</Card>
